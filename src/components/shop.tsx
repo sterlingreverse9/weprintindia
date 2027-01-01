@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { designs, WHATSAPP, type ShopDesign } from '../lib/catalog';
 
 const colors: Record<string, string> = { Black: '#151515', Navy: '#14213d', Forest: '#1f3d2b' };
@@ -44,46 +45,56 @@ export function Shop() {
   const message = open ? `Order: design #${open.id} (${open.title}), ${color}, size ${size}` : '';
 
   return (
-    <section id="shop" className="bg-neutral-950 px-4 py-8 text-white">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="text-4xl font-black">WE PRINT <span className="text-orange-500">INDIA</span></h1>
-        <p className="mt-1 text-white/60">Pick a design or make your own.</p>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search designs…" aria-label="Search designs" className="mt-5 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3" />
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
-          {['All', ...new Set(designs.map((d) => d.category))].map((c) => (
-            <button key={c} onClick={() => setCategory(c)} className={chip(category === c)}>{c}</button>
-          ))}
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Link to="/design" className="flex min-h-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-500 p-4 text-center">
-            <span className="text-4xl text-orange-500">+</span>
-            <strong>Make your own</strong>
-          </Link>
-          {shown.map((d) => (
-            <button key={d.id} onClick={() => setOpen(d)} className="rounded-2xl bg-white/5 p-3 transition active:scale-95">
-              <Tee d={d} />
-              <span className="text-sm">{d.title}</span>
-            </button>
-          ))}
-        </div>
-        {!shown.length && <p className="mt-6 text-center text-white/60">No design found. Try another word or make your own.</p>}
-      </div>
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 md:items-center" onClick={() => setOpen(null)}>
-          <div role="dialog" aria-modal="true" aria-label={open.title} onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-neutral-900 p-5 animate-in slide-in-from-bottom md:rounded-3xl">
-            <button onClick={() => setOpen(null)} className="float-right text-2xl" aria-label="Close">×</button>
-            <div className="mx-auto max-w-64"><Tee d={open} fill={colors[color]} /></div>
-            <h2 className="text-xl font-bold">{open.title}</h2>
-            <div className="mt-3 flex gap-2">{Object.keys(colors).map((c) => <button key={c} onClick={() => setColor(c)} className={chip(color === c)}>{c}</button>)}</div>
-            <div className="mt-3 flex flex-wrap gap-2">{['S', 'M', 'L', 'XL', 'XXL'].map((s) => <button key={s} onClick={() => setSize(s)} className={chip(size === s)}>{s}</button>)}</div>
-            {WHATSAPP ? (
-              <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-green-500 py-3 text-center font-bold text-black">Order on WhatsApp</a>
-            ) : (
-              <p className="mt-4 rounded-xl bg-white/10 py-3 text-center">Ordering opens soon</p>
-            )}
+    <MotionConfig reducedMotion="user">
+      <section id="shop" className="bg-neutral-950 px-4 py-8 text-white">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="text-4xl font-black">WE PRINT <span className="text-orange-500">INDIA</span></h1>
+          <p className="mt-1 text-white/60">Pick a design or make your own.</p>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search designs…" aria-label="Search designs" className="mt-5 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3" />
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
+            {['All', ...new Set(designs.map((d) => d.category))].map((c) => (
+              <button key={c} onClick={() => setCategory(c)} className={chip(category === c)}>{c}</button>
+            ))}
           </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <Link to="/design" className="flex min-h-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-500 p-4 text-center">
+              <span className="text-4xl text-orange-500">+</span>
+              <strong>Make your own</strong>
+            </Link>
+            {shown.map((d) => (
+              <motion.button key={d.id} onClick={() => setOpen(d)} whileTap={{ scale: 0.92 }} className="rounded-2xl bg-white/5 p-3">
+                <motion.div layoutId={`tee-${d.id}`}><Tee d={d} /></motion.div>
+                <span className="text-sm">{d.title}</span>
+              </motion.button>
+            ))}
+          </div>
+          {!shown.length && <p className="mt-6 text-center text-white/60">No design found. Try another word or make your own.</p>}
         </div>
-      )}
-    </section>
+        <AnimatePresence>
+          {open && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 overflow-y-auto bg-black/95" onClick={() => setOpen(null)}>
+              <div role="dialog" aria-modal="true" aria-label={open.title} onClick={(e) => e.stopPropagation()} className="mx-auto min-h-full w-full max-w-md p-5">
+                <button onClick={() => setOpen(null)} className="block ml-auto text-3xl" aria-label="Close">×</button>
+                <motion.div layoutId={`tee-${open.id}`} transition={{ type: 'spring', stiffness: 160, damping: 20 }}>
+                  <motion.div initial={{ scale: 0.6 }} animate={{ scale: [0.6, 1.25, 1] }} transition={{ duration: 0.6 }}>
+                    <Tee d={open} fill={colors[color]} />
+                  </motion.div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+                  <h2 className="text-xl font-bold">{open.title}</h2>
+                  <div className="mt-3 flex gap-2">{Object.keys(colors).map((c) => <button key={c} onClick={() => setColor(c)} className={chip(color === c)}>{c}</button>)}</div>
+                  <div className="mt-3 flex flex-wrap gap-2">{['S', 'M', 'L', 'XL', 'XXL'].map((s) => <button key={s} onClick={() => setSize(s)} className={chip(size === s)}>{s}</button>)}</div>
+                  {WHATSAPP ? (
+                    <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-green-500 py-3 text-center font-bold text-black">Order on WhatsApp</a>
+                  ) : (
+                    <p className="mt-4 rounded-xl bg-white/10 py-3 text-center">Ordering opens soon</p>
+                  )}
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+    </MotionConfig>
   );
 }
