@@ -1,10 +1,79 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowUpRight, ArrowDown, Upload, Shirt, MessageCircle, MoveUpRight } from 'lucide-react';
+import { createFileRoute } from '@tanstack/react-router';
+import { MoveUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import asset from '../assets/studio-shirt.asset.json';
 import { pageHead } from '../lib/seo';
-export const Route=createFileRoute('/')({component:Home,head:()=>pageHead('Your idea. Wear it.','Custom T-shirt printing for India. Put your own design on a tee and make it yours.')});
-function Home(){return <main><section className="hero"><div className="hero-eyebrow"><span className="tiny-dot"/> YOUR IDEAS. PRINTED DIFFERENT.</div><div className="hero-scene"><h1 className="scene-title">WE PRINT <span>INDIA</span><span className="title-star">✳</span></h1><div className="scene-halo"/><img className="hero-shirt" src={asset.url} alt="Black cotton T-shirt with a saffron sun design, lit from the side" fetchPriority="high"/><span className="particle p1"/><span className="particle p2"/><span className="particle p3"/><div className="scene-caption"><span className="small-rule"/> YOUR CANVAS.<br/><strong>NOT JUST A T-SHIRT.</strong></div><div className="scene-tag"><span>01 / THE ORIGINAL</span><div>COTTON. INK. POSSIBILITY.</div></div></div><div className="hero-bottom"><div><h2>YOUR IDEA. <em>WEAR IT.</em></h2><p>A blank tee. A wild idea. Something only you could make.<br className="desktop-break"/> Custom T-shirt printing, made personal.</p></div><div className="hero-action"><Link className="button-primary" to="/design"><Upload size={17}/> Upload your design <ArrowUpRight size={18}/></Link><span>NO TEMPLATES. NO LIMITS ON YOUR IMAGINATION.</span></div></div><a className="scroll-hint" href="#craft"><ArrowDown size={13}/> SCROLL TO FEEL THE DIFFERENCE</a></section><div className="marquee" aria-label="Your design. Your statement."><span>YOUR DESIGN</span><span className="asterisk">✳</span><span>YOUR TEE</span><span className="asterisk">✳</span><span>YOUR STATEMENT</span><span className="asterisk">✳</span><span>NOT OFF THE SHELF</span><span className="asterisk">✳</span></div><Craft/><Layers/><section id="how-it-works" className="how-section"><div className="section-topline"><span className="eyebrow">03 / FROM IDEA TO INK</span><span>KEEP IT SIMPLE.</span></div><h2>THREE STEPS.<br/><span className="muted-heading">ONE VERY YOU TEE.</span></h2><div className="steps">{[{n:'01',icon:Upload,title:'Bring your idea.',text:'Upload your PNG or JPG. Your artwork, your inside joke, your next big thing.'},{n:'02',icon:Shirt,title:'Find your fit.',text:'Pick your colour and size. Move and scale your design until it feels just right.'},{n:'03',icon:MessageCircle,title:'Let’s make it real.',text:'Request your order. We’ll confirm the price and payment on WhatsApp before printing.'}].map(s=><div className="step" key={s.n}><div className="step-top"><span>{s.n}</span><s.icon size={22}/></div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div><Link className="text-link" to="/design">Your next favourite tee starts here <ArrowUpRight size={19}/></Link></section><section className="closing-cta"><span className="eyebrow">DON’T JUST WEAR SOMETHING.</span><h2>WEAR <em>YOURSELF.</em></h2><Link to="/design" className="button-primary">Let’s make your tee <ArrowUpRight size={19}/></Link><span className="closing-star">✳</span></section></main>}
-function Craft(){const ref=useRef<HTMLElement>(null);const reduce=useReducedMotion();const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});const scale=useTransform(scrollYProgress,[0,.5,1],[1,1.55,1.85]);const x=useTransform(scrollYProgress,[0,.5,1],[0,-55,45]);const y=useTransform(scrollYProgress,[0,1],[0,110]);return <section ref={ref} id="craft" className="craft-scroll"><div className="craft-pin"><div className="craft-copy"><span className="eyebrow">01 / IT’S IN THE DETAILS</span><h2>FEEL THE<br/>DIFFERENCE.</h2><p>Get a little closer. Every fold, every stitch,<br/>every drop of ink has a part to play.</p><div className="craft-features"><span><i/> Cotton fabric</span><span><i/> Your original print</span><span><i/> Finished with care</span></div><span className="subtle-label"><MoveUpRight size={14}/> SCROLL TO EXPLORE</span></div><div className="craft-image"><motion.img src={asset.url} alt="Close view of the shirt fabric, print and stitching" loading="lazy" style={reduce?{}:{scale,x,y}}/><span className="detail-callout">THE LITTLE THINGS.<br/><strong>THE WHOLE DIFFERENCE.</strong></span></div></div></section>}
-function Layers(){const ref=useRef<HTMLElement>(null);const reduce=useReducedMotion();const {scrollYProgress}=useScroll({target:ref,offset:['start end','end start']});const spread=useTransform(scrollYProgress,[0,.25,.5,.7,1],[0,0,1,0,0]);const y1=useTransform(spread,v=>-110*v);const y2=useTransform(spread,v=>-35*v);const y3=useTransform(spread,v=>45*v);const y4=useTransform(spread,v=>120*v);return <section ref={ref} className="layers-section"><div className="layers-stage"><div className="layer-base"><img src={asset.url} alt="The layers behind a custom printed T-shirt" loading="lazy"/></div>{[{label:'01 — COTTON FABRIC',y:y1,cls:'cotton'},{label:'02 — PRINT BASE',y:y2,cls:'base'},{label:'03 — YOUR DESIGN',y:y3,cls:'design'},{label:'04 — INK FINISH',y:y4,cls:'finish'}].map(layer=><motion.div className={`print-layer ${layer.cls}`} key={layer.label} style={reduce?{}:{y:layer.y}}><div className="layer-sheet">{layer.cls==='design'&&<span>✳</span>}</div><span className="layer-label">{layer.label}</span></motion.div>)}</div><div className="layers-copy"><span className="eyebrow">02 / BUILT LAYER BY LAYER</span><h2>MORE THAN<br/>MEETS THE <em>TEE.</em></h2><p>Good printing isn’t just the design you see.<br/>It’s everything that brings it to life.</p><span className="subtle-label">FOUR LAYERS. ONE ORIGINAL.</span></div></section>}
+import { Shop } from '../components/shop';
+
+export const Route = createFileRoute('/')({
+  component: Home,
+  head: () => pageHead('Your idea. Wear it.', 'Custom T-shirt printing for India. Pick a design or put your own on a tee.'),
+});
+
+function Home() {
+  return (
+    <main>
+      <Shop />
+      <Craft />
+      <Layers />
+    </main>
+  );
+}
+
+function Craft() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.55, 1.85]);
+  const x = useTransform(scrollYProgress, [0, 0.5, 1], [0, -55, 45]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  return (
+    <section ref={ref} id="craft" className="craft-scroll">
+      <div className="craft-pin">
+        <div className="craft-copy">
+          <span className="eyebrow">IT’S IN THE DETAILS</span>
+          <h2>FEEL THE<br />DIFFERENCE.</h2>
+          <span className="subtle-label"><MoveUpRight size={14} /> SCROLL TO EXPLORE</span>
+        </div>
+        <div className="craft-image">
+          <motion.img src={asset.url} alt="Close view of the shirt fabric and print" loading="lazy" style={reduce ? {} : { scale, x, y }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Layers() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const spread = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.7, 1], [0, 0, 1, 0, 0]);
+  const y1 = useTransform(spread, (v) => -110 * v);
+  const y2 = useTransform(spread, (v) => -35 * v);
+  const y3 = useTransform(spread, (v) => 45 * v);
+  const y4 = useTransform(spread, (v) => 120 * v);
+  const layers = [
+    { label: '01 — COTTON FABRIC', y: y1, cls: 'cotton' },
+    { label: '02 — PRINT BASE', y: y2, cls: 'base' },
+    { label: '03 — YOUR DESIGN', y: y3, cls: 'design' },
+    { label: '04 — INK FINISH', y: y4, cls: 'finish' },
+  ];
+  return (
+    <section ref={ref} className="layers-section">
+      <div className="layers-stage">
+        <div className="layer-base"><img src={asset.url} alt="The layers of a printed T-shirt" loading="lazy" /></div>
+        {layers.map((layer) => (
+          <motion.div className={`print-layer ${layer.cls}`} key={layer.label} style={reduce ? {} : { y: layer.y }}>
+            <div className="layer-sheet">{layer.cls === 'design' && <span>✳</span>}</div>
+            <span className="layer-label">{layer.label}</span>
+          </motion.div>
+        ))}
+      </div>
+      <div className="layers-copy">
+        <span className="eyebrow">BUILT LAYER BY LAYER</span>
+        <h2>MORE THAN<br />MEETS THE <em>TEE.</em></h2>
+      </div>
+    </section>
+  );
+}
