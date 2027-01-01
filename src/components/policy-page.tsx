@@ -1,0 +1,2 @@
+import { Link } from '@tanstack/react-router';
+export function PolicyPage({title,children}:{title:string;children:React.ReactNode}){return <main className="policy-page"><span className="eyebrow">THE FINE PRINT, IN PLAIN ENGLISH.</span><h1>{title}</h1><div className="policy-draft">Preview policy — business terms need confirmation before orders open.</div><div className="policy-content">{children}</div><Link to="/design" className="text-link">Back to the design studio ↗</Link></main>}

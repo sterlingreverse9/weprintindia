@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack file routes and shared navigation in the root layout, keeping page logic separated for lightweight route loading.
+- Use Framer Motion transforms and layered CSS for scroll scenes, with reduced-motion fallbacks; avoid WebGL for low-end phone performance.
+- Keep all browser persistence in src/lib/design.ts; never persist uploaded files or customer details in the frontend preview.

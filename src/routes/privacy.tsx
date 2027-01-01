@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PolicyPage } from '../components/policy-page';
+import { pageHead } from '../lib/seo';
+export const Route=createFileRoute('/privacy')({component:Privacy,head:()=>pageHead('Privacy','How your design and personal details are handled in this website preview.')});
+function Privacy(){return <PolicyPage title="YOUR PRIVACY."><h2>In this preview</h2><p>Your uploaded design is used in your browser for the mockup and is not uploaded or saved by the order form. Your name, phone number and address are not sent or stored. Uploaded designs disappear when the page reloads or you leave the studio.</p><h2>Your preferences</h2><p>The studio saves your T-shirt colour and size in this browser. You can remove these preferences by clearing this site’s browser data.</p><h2>Before real orders open</h2><p>Order information and design files are intended to be private and accessible only to authorised administrators. The final privacy policy must identify the business, contact details, retention period and the process for requesting access or deletion before real submissions are enabled.</p></PolicyPage>}
